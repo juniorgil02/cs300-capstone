@@ -462,8 +462,11 @@ function AppContent() {
 }
 
 export default function App() {
+  const routerBase =
+    import.meta.env.MODE === "test" ? "/" : import.meta.env.BASE_URL;
+
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={routerBase}>
       <AppContent />
     </BrowserRouter>
   );
