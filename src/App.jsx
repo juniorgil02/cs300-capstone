@@ -365,7 +365,9 @@ function AppContent() {
         }
       } catch (err) {
         if (!ignore) {
-          setError(err.message || "Something went wrong while loading games.");
+          setError(
+            err.message || "Something went wrong while loading games."
+          );
         }
       } finally {
         if (!ignore) {
@@ -463,7 +465,9 @@ function AppContent() {
 
 export default function App() {
   const routerBase =
-    import.meta.env.MODE === "test" ? "/" : import.meta.env.BASE_URL;
+    import.meta.env.MODE === "test"
+      ? "/"
+      : import.meta.env.BASE_URL.replace(/\/$/, "");
 
   return (
     <BrowserRouter basename={routerBase}>
